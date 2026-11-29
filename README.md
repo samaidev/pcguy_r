@@ -37,7 +37,7 @@ Go to the [Releases](https://github.com/samaidev/pcguy_r/releases) page and down
 Installs the latest dmg to `/Applications`, removes the Gatekeeper quarantine (ad-hoc signed build), and cleans up:
 
 ```bash
-curl -sL "$(curl -s https://api.github.com/repos/samaidev/pcguy_r/releases/latest | grep -o 'https://[^"]*macos-amd64\.dmg' | head -1)" -o /tmp/PCGuy.dmg && hdiutil attach /tmp/PCGuy.dmg -nobrowse -quiet && cp -R "/Volumes/PC Guy/PC Guy.app" /Applications/ && hdiutil detach "/Volumes/PC Guy" -quiet && xattr -dr com.apple.quarantine "/Applications/PC Guy.app" && rm -f /tmp/PCGuy.dmg && echo "PC Guy installed -> /Applications"
+TAG=$(basename "$(curl -sLo /dev/null -w '%{url_effective}' https://github.com/samaidev/pcguy_r/releases/latest)") && curl -sL "https://github.com/samaidev/pcguy_r/releases/download/$TAG/PCGuy-${TAG#v}-macos-amd64.dmg" -o /tmp/PCGuy.dmg && hdiutil attach /tmp/PCGuy.dmg -nobrowse -quiet && cp -R "/Volumes/PC Guy/PC Guy.app" /Applications/ && hdiutil detach "/Volumes/PC Guy" -quiet && xattr -dr com.apple.quarantine "/Applications/PC Guy.app" && rm -f /tmp/PCGuy.dmg && echo "PC Guy installed -> /Applications"
 ```
 
 > Apple Silicon: this build is Intel (amd64) and runs via Rosetta 2; a native arm64 build can be produced with `ARCH=arm64 scripts/packaging/macos/build_macos_app.sh` in the main repo.
@@ -47,7 +47,7 @@ curl -sL "$(curl -s https://api.github.com/repos/samaidev/pcguy_r/releases/lates
 Downloads the latest desktop binary to `/usr/local/bin/pcguy`:
 
 ```bash
-curl -sL -o /tmp/pcguy-linux "$(curl -s https://api.github.com/repos/samaidev/pcguy_r/releases/latest | grep -o 'https://[^"]*linux-amd64' | head -1)" && chmod +x /tmp/pcguy-linux && sudo mv /tmp/pcguy-linux /usr/local/bin/pcguy && echo "PC Guy installed -> /usr/local/bin/pcguy (run: pcguy)"
+TAG=$(basename "$(curl -sLo /dev/null -w '%{url_effective}' https://github.com/samaidev/pcguy_r/releases/latest)") && curl -sL -o /tmp/pcguy-linux "https://github.com/samaidev/pcguy_r/releases/download/$TAG/PCGuy-${TAG#v}-linux-amd64" && chmod +x /tmp/pcguy-linux && sudo mv /tmp/pcguy-linux /usr/local/bin/pcguy && echo "PC Guy installed -> /usr/local/bin/pcguy (run: pcguy)"
 ```
 
 > Linux needs a desktop session with the WebKitGTK 4.1 runtime (`libwebkit2gtk-4.1-0`, `libgtk-3-0`) — install them with the system package manager if missing. Build verified with the packaging script in the main repo (`scripts/packaging/linux/`); on the proot-based test box the GUI could not be fully launched yet, so a real desktop session is the intended target.
