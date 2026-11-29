@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-> 由 [samai.cc](https://samai.cc) 集团出品的 Windows 系统管理与 AI 助手工具箱。
+> 由 [samai.cc](https://samai.cc) 集团出品的系统管理与 AI 助手工具箱，支持 Windows / macOS / Linux。
 
 PC Guy 是一款用 Go 编写的 Windows 桌面工具，内置基于 Web 的管理面板和系统托盘图标，帮助你轻松优化和维护 Windows 电脑。
 
