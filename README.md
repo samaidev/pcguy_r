@@ -4,7 +4,7 @@
 
 > A Windows system management and AI assistant toolkit by the [samai.cc](https://samai.cc) group.
 
-PC Guy is a Windows desktop utility written in Go, with a web-based management panel and a system tray icon, helping you easily optimize and maintain your Windows PC.
+PC Guy is a desktop utility written in Go for Windows, macOS and Linux, with a web-based management panel and a system tray icon, helping you easily optimize and maintain your Windows PC.
 
 ## Features
 - **🤖 AI Smart Assistant**: Built-in AI chat assistant with natural language interaction. Users can chat with AI directly in the panel, consult system issues, get operation suggestions, and let AI help analyze computer conditions and execute tasks.
@@ -32,13 +32,34 @@ PC Guy is a Windows desktop utility written in Go, with a web-based management p
 
 Go to the [Releases](https://github.com/samaidev/pcguy_r/releases) page and download the latest `PCGuy-setup-x.x.x.exe` installer. Double-click to install; shortcuts are created on the desktop and in the Start menu. A portable edition (`PCGuy-x.x.x-portable.zip`, no installer) is also attached to each release and mirrored in this repository.
 
+### macOS one-line install (Intel, installs to /Applications)
+
+Installs the latest dmg to `/Applications`, removes the Gatekeeper quarantine (ad-hoc signed build), and cleans up:
+
+```bash
+curl -sL "$(curl -s https://api.github.com/repos/samaidev/pcguy_r/releases/latest | grep -o 'https://[^"]*macos-amd64\.dmg' | head -1)" -o /tmp/PCGuy.dmg && hdiutil attach /tmp/PCGuy.dmg -nobrowse -quiet && cp -R "/Volumes/PC Guy/PC Guy.app" /Applications/ && hdiutil detach "/Volumes/PC Guy" -quiet && xattr -dr com.apple.quarantine "/Applications/PC Guy.app" && rm -f /tmp/PCGuy.dmg && echo "PC Guy installed -> /Applications"
+```
+
+> Apple Silicon: this build is Intel (amd64) and runs via Rosetta 2; a native arm64 build can be produced with `ARCH=arm64 scripts/packaging/macos/build_macos_app.sh` in the main repo.
+
+### Linux one-line install (installs to /usr/local/bin)
+
+Downloads the latest desktop binary to `/usr/local/bin/pcguy`:
+
+```bash
+curl -sL -o /tmp/pcguy-linux "$(curl -s https://api.github.com/repos/samaidev/pcguy_r/releases/latest | grep -o 'https://[^"]*linux-amd64' | head -1)" && chmod +x /tmp/pcguy-linux && sudo mv /tmp/pcguy-linux /usr/local/bin/pcguy && echo "PC Guy installed -> /usr/local/bin/pcguy (run: pcguy)"
+```
+
+> Linux needs a desktop session with the WebKitGTK 4.1 runtime (`libwebkit2gtk-4.1-0`, `libgtk-3-0`) — install them with the system package manager if missing. Build verified with the packaging script in the main repo (`scripts/packaging/linux/`); on the proot-based test box the GUI could not be fully launched yet, so a real desktop session is the intended target.
+
 > Maintainers: after publishing a new release, run `python tools/make_manifest.py <version> PCGuy-setup-<version>.exe` to regenerate and commit `manifest.txt`; also upload the installer to ModelScope `luoyunlan168/pcguy_r`. The router validates integrity from that manifest, so new releases need no recompile of the router.
 
-**Latest: v1.1.14** — bundles `samcommand` v1.9.0:
+**Latest: v1.3.88** — first cross-platform release:
 
-- Agent-takeover file transfer now supports **files up to 1 GB** with **chunked resumable upload** — interrupted transfers automatically resume from the last confirmed byte instead of restarting from zero.
-- The web terminal shows an English notice up front: uploads are limited to 1 GB (chunked resumable only); oversized files are rejected before any byte is sent.
-- Transfer stability tuned for the aitun tunnel: adaptive chunk sizing, exponential backoff with jitter, and per-chunk integrity verification.
+- macOS support: native `.app` bundle + one-line dmg install (tray, turbo scheduler, process manager, AI assistant all working; Intel build, Rosetta 2 on Apple Silicon)
+- Linux desktop build (WebKitGTK 4.1) + one-line install to `/usr/local/bin`
+- Turbo governor ported to unix `nice`-based scheduling (samos-sched discipline: foreground guard, confirm-before-throttle, full restore)
+- Windows unchanged (setup + online installer, same as before)
 
 ## Usage
 

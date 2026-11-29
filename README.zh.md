@@ -34,6 +34,26 @@ PC Guy 是一款用 Go 编写的 Windows 桌面工具，内置基于 Web 的管�
 
 便携版（`PCGuy-x.x.x-portable.zip`，免安装）随每个 Release 附带，并镜像保存在本仓库中。
 
+### macOS 一行安装（Intel，安装到 /Applications）
+
+下载最新 dmg 安装到 `/Applications`、清除 Gatekeeper 隔离标记（ad-hoc 签名），并自动清理：
+
+```bash
+curl -sL "$(curl -s https://api.github.com/repos/samaidev/pcguy_r/releases/latest | grep -o 'https://[^"]*macos-amd64\.dmg' | head -1)" -o /tmp/PCGuy.dmg && hdiutil attach /tmp/PCGuy.dmg -nobrowse -quiet && cp -R "/Volumes/PC Guy/PC Guy.app" /Applications/ && hdiutil detach "/Volumes/PC Guy" -quiet && xattr -dr com.apple.quarantine "/Applications/PC Guy.app" && rm -f /tmp/PCGuy.dmg && echo "PC Guy 已安装 -> /Applications"
+```
+
+> Apple Silicon：当前为 Intel(amd64) 版本，经 Rosetta 2 运行；原生 arm64 可在主仓库用 `ARCH=arm64 scripts/packaging/macos/build_macos_app.sh` 构建。
+
+### Linux 一行安装（安装到 /usr/local/bin）
+
+把最新桌面版二进制装到 `/usr/local/bin/pcguy`：
+
+```bash
+curl -sL -o /tmp/pcguy-linux "$(curl -s https://api.github.com/repos/samaidev/pcguy_r/releases/latest | grep -o 'https://[^"]*linux-amd64' | head -1)" && chmod +x /tmp/pcguy-linux && sudo mv /tmp/pcguy-linux /usr/local/bin/pcguy && echo "PC Guy 已安装 -> /usr/local/bin/pcguy (运行: pcguy)"
+```
+
+> Linux 需要带 WebKitGTK 4.1 运行库（`libwebkit2gtk-4.1-0`、`libgtk-3-0`）的桌面会话，缺失时用系统包管理器安装。构建已由主仓库打包脚本（`scripts/packaging/linux/`）验证；proot 测试机上 GUI 未能完整启动，真实桌面会话为目标环境。
+
 > 维护者提示：发布新版本后，运行 `python tools/make_manifest.py <版本号> PCGuy-setup-<版本号>.exe` 重新生成并提交 `manifest.txt`；同时请把安装包上传到 ModelScope `luoyunlan168/pcguy_r`。路由器通过该清单校验完整性，发新版本无需重新编译路由器。
 
 **最新版本：v1.1.14** — 内置 `samcommand` v1.9.0：
