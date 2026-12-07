@@ -119,7 +119,7 @@ jobs:
               sys.exit(0)
           from huggingface_hub import HfApi
           api = HfApi(token=tok)
-          repo = 'tchbcb/pcguy_r'
+          repo = 'mojoz/pcguy_r'
           fname = os.environ['FNAME']
           # 删仓重建: 历史清零, 仓库永远只含最新一版
           try:
@@ -137,7 +137,7 @@ jobs:
           api.upload_file(path_or_fileobj='mirror_readme.md', path_in_repo='README.md', repo_id=repo,
                           repo_type='dataset', commit_message='mirror readme (latest-only)')
           # 兜底清理: 删仓失败时把旧版安装包从 HEAD 移除
-          for f in api.list_repo_files(repo_id=repo, repo_type='dataset'):
+          for f in api.get_model_files(repo, revision='master', recursive=True):
               if f.startswith('PCGuy-setup-') and f.endswith('.exe') and f != fname:
                   api.delete_file(path_in_repo=f, repo_id=repo, repo_type='dataset',
                                   commit_message=f'remove old {f} (latest-only)')
@@ -158,7 +158,7 @@ jobs:
           if not tok:
               print('::warning::MS_TOKEN 未配置, 跳过 ModelScope 同步')
               sys.exit(0)
-          from modelscope_hub.api import HubApi
+          from modelscope.hub.api import HubApi
           api = HubApi(token=tok)
           repo, dist = 'luoyunlan168/pcguy_r', 'ms_dist'
           fname = os.environ['FNAME']
@@ -182,7 +182,7 @@ jobs:
                   else: out.append(getattr(f, 'path', None) or getattr(f, 'Path', None))
               return [x for x in out if x]
           try:
-              files = _names(api.list_repo_files(repo_id=repo, repo_type='dataset'))
+              files = _names(api.get_model_files(repo, revision='master', recursive=True))
           except Exception as e:
               print('::warning::文件列表获取失败, 跳过清理:', e)
               files = []
