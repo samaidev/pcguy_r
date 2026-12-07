@@ -182,13 +182,9 @@ jobs:
                   else: out.append(getattr(f, 'path', None) or getattr(f, 'Path', None))
               return [x for x in out if x]
           try:
-              try:
-                files = _names(api.get_dataset_files(repo_id=repo, revision='master'))
-            except Exception as e:
-                print('::warning::dataset listing failed, skip cleanup:', e)
-                files = []
+              files = _names(api.get_dataset_files(repo_id=repo, revision='master'))
           except Exception as e:
-              print('::warning::文件列表获取失败, 跳过清理:', e)
+              print('::warning::dataset listing failed, skip cleanup:', e)
               files = []
           keep = {fname}
           old = [f for f in files if f.endswith('.exe') and f not in keep]
