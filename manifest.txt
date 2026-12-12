@@ -1,4 +1,4 @@
-v1.4.57
-PCGuy-setup-1.4.57.exe
-23003753
-519b57fbd4853bf7165252e2b26321feceaf91bf7cb40f33c84d8b2c676b23fe
+v1.4.58
+PCGuy-setup-1.4.58.exe
+23004059
+555fa587d3fbaade88b34a483aaaea411fbaef9ce03eedbf7fa015624a60be2d
