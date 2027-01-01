@@ -1,4 +1,4 @@
-v1.5.72
-PCGuy-setup-1.5.72.exe
-23325934
-560971efae8451a1e4086d1e143aff57ae8fd3be449f2046ce9b9e5ae6f5b6ce
+v1.5.73
+PCGuy-setup-1.5.73.exe
+23327316
+50ffc1b9f5597ca53d150c37db8d3528f53cebc01aec3cddf2eead419e169ba1
